@@ -68,7 +68,7 @@ RestMessage restMessage = Rests.error("morn.test");
 
 ### 消息转换
 
-模拟百度消息
+模拟Morn开发的项目与百度项目进行系统交互。
 
 ```
 /**
