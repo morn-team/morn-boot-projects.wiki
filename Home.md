@@ -1,4 +1,4 @@
-MornBoot初衷是提供简洁的、可拓展的通用业务实现。MornBoot希望用尽量少的配置、
+MornBoot初衷是提供简洁的、可拓展的通用业务实现。MornBoot希望用尽量少的配置和代码，完成更多的功能。
 
 ## [Bean Enhance 实例增强](https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance---%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA)
 
