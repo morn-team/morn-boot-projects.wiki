@@ -18,7 +18,7 @@ List<Object> search = identifiedBeanCache.beans(Object.class, beanIdentify);
 
 Morn Boot可以对常见异常进行自动处理，当代码执行异常时，会自动捕获异常并解释为友好的提示信息。
 
-唯一约束提示
+MySQL唯一约束提示
 
 ```
 {
