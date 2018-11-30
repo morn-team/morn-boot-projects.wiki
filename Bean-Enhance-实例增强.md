@@ -7,7 +7,7 @@ MornBoot提供更多的注解对实例进行描述，使用`IdentifiedBeanCache`
 public class ApplicationLauncher {
 
   public static void main(String[] args) {
-    SpringApplication.run(TestApplicationLauncher.class, args);
+    SpringApplication.run(ApplicationLauncher.class, args);
   }
 }
 ```
