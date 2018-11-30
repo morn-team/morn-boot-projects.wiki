@@ -1,17 +1,18 @@
 MornBoot初衷是提供简洁的、可拓展的通用业务实现。MornBoot希望用尽量少的配置和代码，完成更多的功能。
 
-### [Bean Enhance 实例增强](https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance---%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA)
+### [Bean Enhance 实例增强](https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA)
 
 MornBoot提供更多的注解对实例进行描述，使用`IdentifiedBeanCache`实例缓存检索需要的实例。
 
 ```
+// 根据标签和目标类型检索Bean
 BeanIdentify beanIdentify = BeanIdentify.builder().tags(ArrayUtils.merge("odd"))
     .target(TestBeanB.class)
     .build();
 List<Object> search = identifiedBeanCache.beans(Object.class, beanIdentify);
 ```
 
-[更多示例](https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance---%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA)
+[更多示例](https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA)
 
 ### [Exception Interpreter 异常解释](https://github.com/morn-team/morn-boot-projects/wiki/Exception-Interpreter-%E5%BC%82%E5%B8%B8%E8%A7%A3%E9%87%8A)
 
@@ -52,7 +53,12 @@ public Object login(@Valid User user) {
 输出结果
 
 ```
-user.password个数必须在4和32之间,user.username不能为null
+{
+    "code": "morn.error",
+    "level": "error",
+    "success": false,
+    "message": "user.password个数必须在4和32之间,user.username不能为null"
+}
 ```
 
 [更多示例](https://github.com/morn-team/morn-boot-projects/wiki/Validation-%E6%95%B0%E6%8D%AE%E6%A0%A1%E9%AA%8C)
