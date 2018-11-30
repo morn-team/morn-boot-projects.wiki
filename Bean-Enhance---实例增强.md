@@ -17,7 +17,7 @@ public class ApplicationLauncher {
 Spring对Bean的描述只有name和type，并且name还是是全局唯一的。 \
 MornBoot提供更丰富的注解，用于精准检索所需的Bean，而且基本没有限制。
 
-<a href="#restConverter">更多用法</a>
+<a href="#more">更多用法</a>
 
 #### 示例
 
@@ -75,7 +75,7 @@ default <T> List<T> beans(Class<T> type, String... tags)
 default <T> List<T> beans(Class<T> type, Class<?> target)
 ```
 
-### <a name="restConverter">混合检索</a>
+### <a name="more">混合检索</a>
 
 同时按多种条件检索Bean。
 
