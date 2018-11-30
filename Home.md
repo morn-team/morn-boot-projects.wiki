@@ -2,7 +2,7 @@ MornBoot初衷是提供简洁的、可拓展的通用业务实现。MornBoot希�
 
 ### [Bean Enhance 实例增强](https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance---%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA)
 
-MornBoot提供更多的注解对实例进行描述，使用IdentifiedBeanCache实例缓存检索需要的实例。
+MornBoot提供更多的注解对实例进行描述，使用`IdentifiedBeanCache`实例缓存检索需要的实例。
 
 ### [Exception Interpreter 异常解释](https://github.com/morn-team/morn-boot-projects/wiki/Exception-Interpreter-%E5%BC%82%E5%B8%B8%E8%A7%A3%E9%87%8A)
 
