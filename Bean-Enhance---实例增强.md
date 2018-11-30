@@ -1,4 +1,3 @@
-# Bean
 ## Name
 ## Tag
 ## Target
