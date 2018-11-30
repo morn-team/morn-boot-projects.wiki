@@ -16,6 +16,8 @@ List<Object> search = identifiedBeanCache.beans(Object.class, beanIdentify);
 
 ### [Exception Interpreter 异常解释](https://github.com/morn-team/morn-boot-projects/wiki/Exception-Interpreter-%E5%BC%82%E5%B8%B8%E8%A7%A3%E9%87%8A)
 
+Morn Boot可以对常见异常进行自动处理，当代码执行异常时，会自动捕获异常并解释为友好的提示信息。
+
 [更多示例](https://github.com/morn-team/morn-boot-projects/wiki/Exception-Interpreter-%E5%BC%82%E5%B8%B8%E8%A7%A3%E9%87%8A)
 
 ### [Operation Log 操作日志](https://github.com/morn-team/morn-boot-projects/wiki/Operation-Log-%E6%93%8D%E4%BD%9C%E6%97%A5%E5%BF%97)
