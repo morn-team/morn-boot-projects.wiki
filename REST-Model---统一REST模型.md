@@ -1,4 +1,4 @@
-MornBoot提供全局REST模型，用于系统内部/第三方系统进行交互。支持REST模型与第三方模型相互转换，从而屏蔽数据模型造成的交互障碍。 \
+MornBoot提供全局REST模型，用于系统内部/第三方系统进行交互。支持REST模型与第三方模型相互转换，从而屏蔽数据模型造成的交互障碍。
 
 RestMessage支持国际化，依赖`MessageSource`，需要配置properties路径
 
