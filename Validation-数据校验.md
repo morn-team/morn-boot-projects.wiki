@@ -1,0 +1,1 @@
+MornBoot提供数据自动校验功能，事实上核心的校验代码都是在Spring Validation中完成的，MornBoot将其整合，并结合ExceptionInterpreter实现了校验异常的自动处理。
