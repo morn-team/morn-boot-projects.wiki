@@ -108,7 +108,8 @@ Morn消息转为百度消息
 BaiduMessage baiduMessage = Rests.buildOk().to(BaiduMessage.class);
 ```
 
-需要创建消息转换器
+需要创建消息转换器，消息转换从根本上杜绝了与第三方系统交互时，极易产生的不健康代码。 \
+开发人员不需要关心第三方系统的数据模型，系统使用标准REST模型，完成业务开发即可。
 
 ```
 /**
