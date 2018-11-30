@@ -68,7 +68,7 @@ RestMessage restMessage = Rests.error("morn.test");
 
 ### 消息转换
 
-模拟Morn开发的项目与百度项目进行系统交互。
+#### 模拟Morn开发的项目与百度项目进行系统交互。
 
 ```
 /**
@@ -91,7 +91,7 @@ private String msg;
 }
 ```
 
-百度消息转为Morn消息
+#### 百度消息转为Morn消息
 
 ```
 BaiduMessage baiduMessage = new BaiduMessage();
@@ -101,14 +101,16 @@ RestMessage restMessage = Rests.from(baiduMessage);
 // success=true, code=0, level=null, message=操作成功, data=null
 ```
 
-Morn消息转为百度消息
+#### Morn消息转为百度消息
 
 ```
 // error=morn.ok, msg=操作成功
 BaiduMessage baiduMessage = Rests.buildOk().to(BaiduMessage.class);
 ```
 
-需要创建消息转换器，消息转换从根本上杜绝了与第三方系统交互时，极易产生的不健康代码。 \
+#### 创建消息转换器
+
+消息转换从根本上杜绝了与第三方系统交互时，极易产生的不健康代码。 \
 开发人员不需要关心第三方系统的数据模型，系统使用标准REST模型，完成业务开发即可。
 
 ```
