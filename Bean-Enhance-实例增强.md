@@ -41,7 +41,7 @@ public class BindExceptionInterpreter implements ExceptionInterpreter {
 ```
 // 获取可处理`BindException`异常的解释器
 List<ExceptionInterpreter> exceptionInterpreters = beanCache
-    .beans(ExceptionInterpreter.class, BindException.getClass());
+    .beans(ExceptionInterpreter.class, BindException.class);
 ```
 
 #### API
