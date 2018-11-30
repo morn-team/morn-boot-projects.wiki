@@ -18,6 +18,24 @@ List<Object> search = identifiedBeanCache.beans(Object.class, beanIdentify);
 
 [更多示例](https://github.com/morn-team/morn-boot-projects/wiki/Exception-Interpreter-%E5%BC%82%E5%B8%B8%E8%A7%A3%E9%87%8A)
 
+### [Operation Log 操作日志](https://github.com/morn-team/morn-boot-projects/wiki/Operation-Log-%E6%93%8D%E4%BD%9C%E6%97%A5%E5%BF%97)
+
+MornBoot提供通用的注解及处理器，完成对操作日志的监听和处理。[expect]
+
+```
+@OperationGroup(name = "user")
+public class UserController {
+
+  @OperationAction(action = "add", origin = true)
+  @PostMapping
+  public Object add(@Valid User user) {
+    return Rests.ok();
+  }
+}
+```
+
+[更多示例](https://github.com/morn-team/morn-boot-projects/wiki/Operation-Log-%E6%93%8D%E4%BD%9C%E6%97%A5%E5%BF%97)
+
 ### [REST Model 统一REST模型](https://github.com/morn-team/morn-boot-projects/wiki/REST-Model---%E7%BB%9F%E4%B8%80REST%E6%A8%A1%E5%9E%8B)
 
 构建消息
