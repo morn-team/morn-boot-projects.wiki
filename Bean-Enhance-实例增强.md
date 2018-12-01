@@ -15,7 +15,7 @@ public class ApplicationLauncher {
 ### <a name="描述增强">描述增强</a>
 
 Spring对Bean的描述只有name和type，并且name还是是全局唯一的。 \
-MornBoot提供更丰富的注解，用于精准检索所需的Bean，而且基本没有限制。
+MornBoot提供更丰富的注解，用于精准检索所需的Bean。
 
 <a href="#more">更多用法</a>
 
