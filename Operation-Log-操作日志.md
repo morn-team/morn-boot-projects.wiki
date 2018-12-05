@@ -58,7 +58,7 @@ class TestUserController {
 > `success`：默认`true`，业务代码抛出异常时，值为：`false` \
 > `content`：默认从国际化资源文件中获取，`key`为`log.[group].[action]`
 
-==注意==：必须使用Tag注解，否则[Bean Enhance][1]不会扫描该Bean
+**注意**：必须使用Tag注解，否则[Bean Enhance][1]不会扫描该Bean
 
 ```
 @Component
@@ -107,7 +107,7 @@ morn.operate.default-converter.enabled=false
 
 参考以下代码编写新的转换器
 
-==注意==：必须使用Tag注解，否则[Bean Enhance][1]不会扫描该Bean
+**注意**：必须使用Tag注解，否则[Bean Enhance][1]不会扫描该Bean。
 
 ```
 @Tag
