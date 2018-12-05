@@ -66,6 +66,8 @@ public class TestOperationProcessor implements OperationProcessor {
   @Override
   public void accept(Operation operation) {
     log.info(operation);
+    // 持久化操作日志
+    // ...
   }
 }
 ```
