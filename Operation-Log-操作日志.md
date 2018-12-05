@@ -1,5 +1,7 @@
+[1]:https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA
+
 MornBoot提供通用的注解及处理器，完成对操作日志的监听和处理。\
-操作日志依赖[Bean Enhance](https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA)，使用时需开启缓存。
+操作日志依赖[Bean Enhance][1]，使用时需开启缓存。
 
 ```
 @SpringBootApplication
@@ -56,6 +58,8 @@ class TestUserController {
 
 > `success`：默认`true`，业务代码抛出异常时，值为：`false` \
 > `content`：默认从国际化资源文件中获取，`key`为`log.[group].[action]`
+
+==注意==：必须使用Tag注解，否则[Bean Enhance][1]不会扫描该Bean
 
 ```
 @Component
