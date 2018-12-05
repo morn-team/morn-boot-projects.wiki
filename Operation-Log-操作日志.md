@@ -96,7 +96,7 @@ log.user.update=修改用户：{0}
 
 ### Operation Converter
 
-`Morn Boot`默认使用`Translator`生成操作内容，你也可以使用别的方式解析操作日志。
+`Morn Boot`默认使用`Translator`生成操作内容，你也可以自定义操作日志。
 
 application.properties
 
