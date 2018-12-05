@@ -1,24 +1,24 @@
 [1]:https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA
 
-MornBoot提供通用的注解及处理器，完成对操作日志的监听和处理。\
-操作日志依赖[Bean Enhance][1]，使用时需开启缓存。
+MornBoot提供通用的注解及处理器，完成对操作日志的监听和处理。
+
+### 必要配置
+SpringBootApplication
 
 ```
-@SpringBootApplication
 @EnableCaching // 开启缓存
-public class ApplicationLauncher {
+```
 
-  public static void main(String[] args) {
-    SpringApplication.run(ApplicationLauncher.class, args);
-  }
-}
+application.properties
+
+```
+#开启操作日志
+morn.operate.enabled=true
 ```
 
 ### 推荐配置
 
 ```
-#开启操作日志
-morn.operate.enabled=true
 #开启操作日志默认转换器
 morn.operate.default-converter.enabled=true
 #开启国际化
@@ -53,8 +53,7 @@ class TestUserController {
 
 ### Operation Processor
 
-实现`OperationProcessor`接口，以处理操作日志。\
-`Morn Boot`会监听操作结果，并完善操作内容。
+实现`OperationProcessor`接口，以处理操作日志。`Morn Boot`会监听操作结果，并完善操作内容。
 
 > `success`：默认`true`，业务代码抛出异常时，值为：`false` \
 > `content`：默认从国际化资源文件中获取，`key`为`log.[group].[action]`
@@ -76,13 +75,13 @@ public class TestOperationProcessor implements OperationProcessor {
 }
 ```
 
-`addUser`的操作日志
+例一：`addUser`的操作日志
 
 ```
 Operation(success=true, module=user, operator=null, content=新增用户：timely, date=Wed Dec 05 22:48:56 CST 2018)
 ```
 
-`updateUser`的操作日志
+例二：`updateUser`的操作日志
 
 ```
 Operation(success=false, module=user, operator=null, content=修改用户：rain, date=Wed Dec 05 22:48:56 CST 2018)
@@ -97,18 +96,21 @@ log.user.update=修改用户：{0}
 
 ### Operation Converter
 
-Morn Boot默认使用`Translator`生成操作内容，你也可以使用别的方式解析操作日志。
+`Morn Boot`默认使用`Translator`生成操作内容，你也可以使用别的方式解析操作日志。
 
-关闭操作日志默认转换器
+application.properties
 
 ```
+#关闭操作日志默认转换器
 morn.operate.default-converter.enabled=false
 ```
 
 参考以下代码编写新的转换器
 
+==注意==：必须使用Tag注解，否则[Bean Enhance][1]不会扫描该Bean
+
 ```
-@Tag // Tag注解是必须的，否则Bean Enhance不会扫描该Bean
+@Tag
 public class DefaultOperationConverter implements OperationConverter {
 
   /**
