@@ -1,4 +1,4 @@
-MornBoot初衷是提供简洁的、可拓展的通用业务实现，为JavaWeb项目提供一个良好的开端。MornBoot侧重于开发风格、标准、规范，提供可供参考的优秀实践。
+MornBoot初衷是提供简洁的、可拓展的通用业务实现，为`SpringBoot`项目提供一个良好的开端。MornBoot侧重于开发风格、标准、规范，提供可供参考的优秀实践。
 
 ### [Bean Enhance 实例增强](https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA)
 
