@@ -36,13 +36,23 @@ MySQL唯一约束提示
 MornBoot提供通用的注解及处理器，完成对操作日志的监听和处理。[expect]
 
 ```
-@OperationGroup(name = "user")
+// 操作分组
+@OperateGroup("user")
 public class UserController {
 
-  @OperationAction(action = "add", origin = true)
-  @PostMapping
-  public Object add(@Valid User user) {
-    return Rests.ok();
+  // 新增操作
+  @OperateAction("add")
+  Map<String, Object> addUser(Map<String, Object> user) {
+    OperateArguments.add(user.get("username"));
+    return user;
+  }
+
+  // 更新操作
+  @OperateAction("update")
+  Map<String, Object> updateUser(Map<String, Object> user) {
+    OperateArguments.add(user.get("username"));
+    OperateArguments.add(user.get("password"));
+    throw new RuntimeException("异常测试");
   }
 }
 ```
