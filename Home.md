@@ -33,7 +33,7 @@ MySQL唯一约束提示
 
 ### [Operation Log 操作日志](https://github.com/morn-team/morn-boot-projects/wiki/Operation-Log-%E6%93%8D%E4%BD%9C%E6%97%A5%E5%BF%97)
 
-MornBoot提供通用的注解及处理器，完成对操作日志的监听和处理。[expect]
+MornBoot提供通用的注解及处理器，完成对操作日志的监听和处理。
 
 ```
 // 操作分组
