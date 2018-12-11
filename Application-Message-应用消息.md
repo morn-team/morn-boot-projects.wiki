@@ -1,6 +1,6 @@
 [1]:https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA
 
-`Morn Boot`提供快速构建应用提示消息和应用异常的工具类。
+MornBoot提供快速构建应用提示消息和应用异常的工具类。
 
 ### 必要配置
 SpringBootApplication
@@ -42,7 +42,7 @@ error.login.password-is-null.solution=请输入登录密码
 
 ### Build Exception
 
-使用`ApplicationMessages`生成异常消息
+使用`ApplicationMessages`生成应用异常
 
 ```
 public class ApplicationMessagesTest {
@@ -67,7 +67,7 @@ public class ApplicationMessagesTest {
 
 ### Message Changer
 
-`Morn Boot`默认使用`Translator`生成应用消息内容，你可以写个类似的Bean覆盖它。
+MornBoot默认使用`Translator`生成应用消息内容，你可以写个类似的Bean覆盖它。
 
 **注意**：必须使用Target注解，否则[Bean Enhance][1]不会扫描该Bean。
 
