@@ -23,6 +23,7 @@ spring.messages.basename=morn/exception
 使用`ApplicationMessages`生成应用消息
 
 ```
+@Slf4j
 public class ApplicationMessagesTest {
 
   public void message() {
@@ -45,6 +46,7 @@ error.login.password-is-null.solution=请输入登录密码
 使用`ApplicationMessages`生成应用异常
 
 ```
+@Slf4j
 public class ApplicationMessagesTest {
 
   public void thrown() {
