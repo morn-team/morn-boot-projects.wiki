@@ -73,8 +73,6 @@ MornBoot默认使用`Translator`生成应用消息内容，你可以写个类似
 
 **注意**：必须使用Target注解，否则[Bean Enhance][1]不会扫描该Bean。
 
-application.properties
-
 ```
 @Component
 @Target(ApplicationMessage.class)
