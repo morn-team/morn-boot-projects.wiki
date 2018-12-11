@@ -1,6 +1,26 @@
+[Message]:https://github.com/morn-team/morn-boot-projects/wiki/Application-Message-%E5%BA%94%E7%94%A8%E6%B6%88%E6%81%AF
+[Bean]:https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA
+[Exception]:https://github.com/morn-team/morn-boot-projects/wiki/Exception-Interpreter-%E5%BC%82%E5%B8%B8%E8%A7%A3%E9%87%8A
+[Operation]:https://github.com/morn-team/morn-boot-projects/wiki/Operation-Log-%E6%93%8D%E4%BD%9C%E6%97%A5%E5%BF%97
+[REST]:https://github.com/morn-team/morn-boot-projects/wiki/REST-Model---%E7%BB%9F%E4%B8%80REST%E6%A8%A1%E5%9E%8B
+[Validation]:https://github.com/morn-team/morn-boot-projects/wiki/Validation-%E6%95%B0%E6%8D%AE%E6%A0%A1%E9%AA%8C
+
 MornBoot初衷是提供简洁的、可拓展的通用业务实现，为`SpringBoot`项目提供一个良好的开端。MornBoot侧重于开发风格、标准、规范，提供可供参考的优秀实践。
 
-### [Bean Enhance 实例增强](https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA)
+### [Application Message 应用消息][Message]
+
+MornBoot提供快速构建应用提示消息和应用异常的工具类。\
+使用`ApplicationMessages`生成应用消息：
+
+```
+ApplicationMessage message = ApplicationMessages.translate("login.password-is-null");
+log.info(message.toString());
+// ApplicationMessage(code=login.password-is-null, message=登录密码不能为空, solution=请输入登录密码)
+```
+
+[更多示例][Message]
+
+### [Bean Enhance 实例增强][Bean]
 
 MornBoot提供更多的注解对实例进行描述，使用`IdentifiedBeanCache`实例缓存检索需要的实例。
 
@@ -12,11 +32,11 @@ BeanIdentify beanIdentify = BeanIdentify.builder().tags(ArrayUtils.merge("odd"))
 List<Object> search = identifiedBeanCache.beans(Object.class, beanIdentify);
 ```
 
-[更多示例](https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA)
+[更多示例][Bean]
 
-### [Exception Interpreter 异常解释](https://github.com/morn-team/morn-boot-projects/wiki/Exception-Interpreter-%E5%BC%82%E5%B8%B8%E8%A7%A3%E9%87%8A)
+### [Exception Interpreter 异常解释][Exception]
 
-Morn Boot可以对常见异常进行自动处理，当代码执行异常时，会自动捕获异常并解释为友好的提示信息。
+MornBoot可以对常见异常进行自动处理，当代码执行异常时，会自动捕获异常并解释为友好的提示信息。
 
 MySQL唯一约束提示
 
@@ -29,9 +49,9 @@ MySQL唯一约束提示
 }
 ```
 
-[更多示例](https://github.com/morn-team/morn-boot-projects/wiki/Exception-Interpreter-%E5%BC%82%E5%B8%B8%E8%A7%A3%E9%87%8A)
+[更多示例][Exception]
 
-### [Operation Log 操作日志](https://github.com/morn-team/morn-boot-projects/wiki/Operation-Log-%E6%93%8D%E4%BD%9C%E6%97%A5%E5%BF%97)
+### [Operation Log 操作日志][Operation]
 
 MornBoot提供通用的注解及处理器，完成对操作日志的监听和处理。
 
@@ -57,9 +77,9 @@ public class UserController {
 }
 ```
 
-[更多示例](https://github.com/morn-team/morn-boot-projects/wiki/Operation-Log-%E6%93%8D%E4%BD%9C%E6%97%A5%E5%BF%97)
+[更多示例][Operation]
 
-### [REST Model 统一REST模型](https://github.com/morn-team/morn-boot-projects/wiki/REST-Model---%E7%BB%9F%E4%B8%80REST%E6%A8%A1%E5%9E%8B)
+### [REST Model 统一REST模型][REST]
 
 构建消息
 
@@ -78,9 +98,9 @@ Rests.ok();
 }
 ```
 
-[更多示例](https://github.com/morn-team/morn-boot-projects/wiki/REST-Model---%E7%BB%9F%E4%B8%80REST%E6%A8%A1%E5%9E%8B)
+[更多示例][REST]
 
-### [Validation 数据校验](https://github.com/morn-team/morn-boot-projects/wiki/Validation-%E6%95%B0%E6%8D%AE%E6%A0%A1%E9%AA%8C)
+### [Validation 数据校验][Validation]
 
 校验方法
 
@@ -102,4 +122,4 @@ public Object login(@Valid User user) {
 }
 ```
 
-[更多示例](https://github.com/morn-team/morn-boot-projects/wiki/Validation-%E6%95%B0%E6%8D%AE%E6%A0%A1%E9%AA%8C)
+[更多示例][Validation]
