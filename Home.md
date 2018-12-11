@@ -9,8 +9,7 @@ MornBoot初衷是提供简洁的、可拓展的通用业务实现，为`SpringBo
 
 ### [Application Message 应用消息][Message]
 
-MornBoot提供快速构建应用提示消息和应用异常的工具类。\
-使用`ApplicationMessages`生成应用消息：
+MornBoot提供快速构建应用提示消息和应用异常的工具类。使用`ApplicationMessages`生成应用消息：
 
 ```
 ApplicationMessage message = ApplicationMessages.translate("login.password-is-null");
