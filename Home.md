@@ -83,17 +83,18 @@ public class UserController {
 构建消息
 
 ```
-Rests.ok();
+RestBuilders.successMessage();
 ```
 
 输出结果
 
 ```
 {
-    "code": "morn.ok",
+    "code": "success",
+    "data": null,
     "level": "info",
-    "success": true,
-    "message": "操作成功"
+    "message": "操作成功",
+    "success": true
 }
 ```
 
