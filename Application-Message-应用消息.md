@@ -12,7 +12,7 @@ SpringBootApplication
 ### 推荐配置
 
 ```
-#开启国际化
+#开启国际化（默认）
 morn.translator.enabled=true
 #国际化资源文件
 spring.messages.basename=morn/exception
@@ -27,7 +27,7 @@ spring.messages.basename=morn/exception
 public class ApplicationMessagesTest {
 
   public void message() {
-    ApplicationMessage message = ApplicationMessages.translate("login.password-is-null");
+    ApplicationMessage message = ApplicationMessages.translateMessage("login.password-is-null");
     log.info(message.toString());
     // ApplicationMessage(code=login.password-is-null, message=登录密码不能为空, solution=请输入登录密码)
   }
@@ -51,7 +51,7 @@ public class ApplicationMessagesTest {
 
   public void thrown() {
     try {
-      ApplicationMessage message = ApplicationMessages.translate("login.password-is-null");
+      ApplicationMessage message = ApplicationMessages.translateMessage("login.password-is-null");
       message.thrown();
     } catch (ApplicationExceptin e) {
       log.error("状态码：{}", e.getCode());
@@ -64,6 +64,24 @@ public class ApplicationMessagesTest {
       // site.morn.exception.ApplicationExceptin: 登录密码不能为空
     }
   }
+}
+```
+
+如果担心`thrown()`影响代码可读性，则可以使用`throw`关键字抛出异常
+
+```
+try {
+  ApplicationMessage message = ApplicationMessages.translateMessage("login.password-is-null");
+  throw message.exception();
+} catch (ApplicationExceptin e) {
+  log.error("状态码：{}", e.getCode());
+  // 状态码：login.password-is-null
+  
+  log.error("解决方案：{}", e.getSolution());
+  // 解决方案：请输入登录密码
+  
+  log.error(e.getMessage(), e);
+  // site.morn.exception.ApplicationExceptin: 登录密码不能为空
 }
 ```
 
@@ -81,11 +99,8 @@ public class TestApplicationMessageChanger implements TranslateChanger<Applicati
   @Override
   public ApplicationMessage change(Transfer transfer) {
     // 构建应用消息
-    return ApplicationMessage.builder().code(transfer.getCode()).message("This is message.")
-        .solution("This is solution.").build();
-    // 状态码：login.password-is-null
-    // 解决方案：This is solution.
-    // site.morn.exception.ApplicationExceptin: This is message.
+    return ApplicationMessages
+        .buildMessage(transfer.getCode(), "This is message.", "This is solution.");
   }
 }
 ```
