@@ -55,6 +55,19 @@ MySQL唯一约束提示
 
 MornBoot提供JPA相关辅助功能，以简化JPA标准查询的开发工作。
 
+```
+// WHERE id = 1 AND username = 'timely-rain'
+// password为空，所以忽略
+Predicate[] equalAll = condition.equalAll();
+
+// WHERE id = 1 
+// password为空，所以忽略
+Predicate[] equals = condition.equals("id", "password");
+
+// AND username LIKE '%timely%'
+Predicate keywords = condition.contain("username", "keywords");
+```
+
 [更多示例][JPA]
 
 ### [Operation Log 操作日志][Operation]
