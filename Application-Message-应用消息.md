@@ -2,7 +2,10 @@
 
 MornBoot提供快速构建应用提示消息和应用异常的工具类。
 
+> MornBoot会全局捕获应用异常，并生成REST消息，响应给请求方。因此，你不需要对应用异常做任何处理。
+
 ### 必要配置
+
 SpringBootApplication
 
 ```
@@ -18,7 +21,9 @@ morn.translator.enabled=true
 spring.messages.basename=morn/exception
 ```
 
-### Build Message
+### Reference
+
+#### Build Message
 
 使用`ApplicationMessages`生成应用消息
 
@@ -41,25 +46,26 @@ error.login.password-is-null.message=登录密码不能为空
 error.login.password-is-null.solution=请输入登录密码
 ```
 
-### Build Exception
+#### Build Exception
 
-使用`ApplicationMessages`生成应用异常
+构建应用异常
 
 ```
 @Slf4j
 public class ApplicationMessagesTest {
 
-  public void thrown() {
+  public void buildException() {
     try {
-      ApplicationMessage message = ApplicationMessages.translateMessage("login.password-is-null");
-      message.thrown();
-    } catch (ApplicationExceptin e) {
+      ApplicationException applicationException = ApplicationMessages
+          .translateException("login.password-is-null");
+      throw applicationException;
+    } catch (ApplicationException e) {
       log.error("状态码：{}", e.getCode());
       // 状态码：login.password-is-null
-      
+
       log.error("解决方案：{}", e.getSolution());
       // 解决方案：请输入登录密码
-      
+
       log.error(e.getMessage(), e);
       // site.morn.exception.ApplicationExceptin: 登录密码不能为空
     }
@@ -67,25 +73,24 @@ public class ApplicationMessagesTest {
 }
 ```
 
-如果担心`thrown()`影响代码可读性，则可以使用`throw`关键字抛出异常
+通过`ApplicationMessage`生成应用异常
 
 ```
-try {
-  ApplicationMessage message = ApplicationMessages.translateMessage("login.password-is-null");
-  throw message.exception();
-} catch (ApplicationExceptin e) {
-  log.error("状态码：{}", e.getCode());
-  // 状态码：login.password-is-null
-  
-  log.error("解决方案：{}", e.getSolution());
-  // 解决方案：请输入登录密码
-  
-  log.error(e.getMessage(), e);
-  // site.morn.exception.ApplicationExceptin: 登录密码不能为空
-}
+ApplicationException exception = ApplicationMessages
+    .translate("login.password-is-null")
+    .exception();
 ```
 
-### Message Changer
+构建自定义异常
+
+```
+ApplicationException applicationException = ApplicationMessages
+  .buildException("login.password-is-null", "登录密码不能为空", "请输入登录密码");
+```
+
+### Expand
+
+#### Message Changer
 
 MornBoot默认使用`Translator`生成应用消息内容，你可以写个类似的Bean覆盖它。
 
@@ -105,7 +110,7 @@ public class TestApplicationMessageChanger implements TranslateChanger<Applicati
 }
 ```
 
-### Source Code
+#### Source Code
 
 源码参考
 
