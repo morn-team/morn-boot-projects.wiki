@@ -175,7 +175,7 @@ MornBoot提供多种函数式接口，同时也支持JDK内置的函数式接口
 - BeanProcessor
 - BeanProducer
 
-### <a name="more">混合检索</a>
+#### 示例：混合检索
 
 `BeanCaches`支持同时按多种条件检索Bean。
 
@@ -185,4 +185,43 @@ String[] tags = Tags.from(Color.class, "yellow").add("big").toArray();
 AnnotationIdentifyCase identifyCase = AnnotationIdentifyCase.builder()
     .tags(tags).target(Toy.class).build();
 Dog dog = BeanCaches.bean(Dog.class, identifyCase);
+```
+
+### <a name="方法增强">方法增强</a>
+
+类似于实例增强，我们可以使用`@Function`注解为方法命名，以便在需要的时候调用它。
+
+> `@Function`默认使用方法名作为调用名称。
+
+#### 方法描述
+
+```
+@Slf4j
+@Component
+@Tag
+public class Dog {
+
+  @Function
+  public String eat(String food) {
+    log.info("狗在吃{}...", food);
+    return "bone";
+  }
+
+  @Function
+  public void play() {
+    log.info("狗在玩...");
+  }
+}
+```
+
+#### 方法调用
+
+方法增强适用于调用多个类中的相似方法，而且支持不同类、不同参数、不同返回值的多个方法，`BeanFunctions`会尽量调整参数传入顺序、数目，以便正确调用这些方法。
+
+```
+// 构建检索条件，检索名为`eat`的方法
+AnnotationIdentifyCase functionId = AnnotationIdentifyCase.builder().name("eat").build();
+List<FunctionHolder> functions = BeanCaches.functions(functionId);
+// 调用`eat`方法
+List<String> returns = BeanFunctions.call(functions, "meat"); // log：狗在吃meat
 ```
