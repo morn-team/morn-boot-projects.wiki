@@ -70,7 +70,7 @@ public class RocketSendingOperationsTest {
 }
 ```
 
-> 原生结果（如`SendResult`）转成`MessageResult`的结果是隐式的，
+> 原生结果（如`SendResult`）转成`MessageResult`的过程是隐式的，
 可以通过注册`MessageResultConverter`覆盖现有实现。
 
 #### Consume Message
@@ -128,7 +128,7 @@ public class UserMessageHandler {
 }
 ```
 
-> 原生消息（如`MessageExt`）解析成`BroadcastMessage`过程是隐式的，
+> 原生消息（如`MessageExt`）解析成`BroadcastMessage`的过程是隐式的，
 可以通过注册`BroadcastMessageHeaderResolver`、`BroadcastMessagePayloadResolver`覆盖现有实现。
 
 #### Async Send Message
