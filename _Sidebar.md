@@ -7,14 +7,14 @@
 [REST]:https://github.com/morn-team/morn-boot-projects/wiki/REST-Model---%E7%BB%9F%E4%B8%80REST%E6%A8%A1%E5%9E%8B
 [Validation]:https://github.com/morn-team/morn-boot-projects/wiki/Validation-%E6%95%B0%E6%8D%AE%E6%A0%A1%E9%AA%8C
 
-* Base Component 基础组件
-  * [Application Message 应用消息][Message]
-  * [Exception Interpreter 异常解释][Exception]
-  * [Operation Log 操作日志][Operation]
-  * [REST Model 统一REST模型][REST]
-  * [Validation 数据校验][Validation]
-* Core Component 核心组件
-  * [Bean Enhance 实例增强][Bean]
-* Framework Support 框架集成
-  * [JPA Assist 持久化辅助][JPA]
-  * [Message Queue 消息队列][MessageQueue]
+* Base Component
+  * [ApplicationMessage][Message]
+  * [ExceptionInterpreter][Exception]
+  * [OperationLog][Operation]
+  * [RestModel][REST]
+  * [Validation][Validation]
+* Core Component
+  * [BeanEnhance][Bean]
+* Framework Support
+  * [JpaAssist][JPA]
+  * [MessageQueue][MessageQueue]
