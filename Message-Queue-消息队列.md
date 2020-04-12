@@ -1,6 +1,6 @@
 MornBoot支持通用API操作多种消息队列中间件，同时提供了基于注解的本地消息分发策略。
 
-> Since：1.2.1
+> Since：v1.2.1
 
 目前支持：
 - ~~Kafka~~
@@ -41,7 +41,8 @@ SpringBootApplication
 
 #### Send Message
 
-使用`BroadcastMessageBuilder`构建消息，使用`BroadcastMessageSendingOperations`发送消息。
+使用`BroadcastMessageBuilder`构建消息，
+使用`BroadcastMessageSendingOperations`发送消息。
 
 ```java
 @Slf4j
@@ -68,6 +69,9 @@ public class RocketSendingOperationsTest {
   }
 }
 ```
+
+> 原生结果（如`SendResult`）转成`MessageResult`的结果是隐式的，
+可以通过注册`MessageResultConverter`覆盖现有实现。
 
 #### Consume Message
 
@@ -100,10 +104,9 @@ public class UserMessageConsumer implements RocketMQListener<MessageExt> {
 消息处理方法的`@Function`注解对应消息的类型`Type`。
 
 > 消息处理方法允许3种类型的参数，分别为消息体类型、`BroadcastMessage`、`BroadcastMessageHeaders`。
-参数顺序不限，消息体类型必选，且必须使用`@Payload`注解。
+参数顺序不限，消息体必选，且必须使用`@Payload`注解。
 `BroadcastMessage`和`BroadcastMessageHeaders`可选。
-
-> `MessageExt`解析成`BroadcastMessage`和数据的过程是隐式的，
+注意：消息体会反序列化为`@Payload`参数类型（即`TestUser`），务必确保二者类型一致。
 
 ```java
 @Slf4j
@@ -125,6 +128,9 @@ public class UserMessageHandler {
 }
 ```
 
+> 原生消息（如`MessageExt`）解析成`BroadcastMessage`过程是隐式的，
+可以通过注册`BroadcastMessageHeaderResolver`、`BroadcastMessagePayloadResolver`覆盖现有实现。
+
 #### Async Send Message
 
 异步发送示例。
@@ -134,3 +140,5 @@ ListenableFuture<MessageResult> future = sendingOperations.asyncSend(message);
 future.addCallback(result -> log.info("Rocket send success."),
     ex -> log.info("Rocket send failure."));
 ```
+
+> 更多自定义配置及实现参考`MessageAutoConfiguration`、`RocketAutoConfiguration`。
