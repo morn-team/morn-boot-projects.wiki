@@ -1,4 +1,4 @@
-[Validation]:https://github.com/morn-team/morn-boot-projects/wiki
+[Validation]:https://github.com/morn-team/morn-boot-projects/wiki/PersistFunction-%E6%8C%81%E4%B9%85%E5%8C%96%E5%87%BD%E6%95%B0
 
 MornBoot提供多种函数式接口，处理不同业务场景下的持久化操作，实现业务代码之间低耦合。将数据验证、关联处理等常见操作与业务代码彻底分离。
 
