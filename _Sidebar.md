@@ -11,16 +11,16 @@
 [JPA]:https://github.com/morn-team/morn-boot-projects/wiki/JPA-Assist-%E6%8C%81%E4%B9%85%E5%8C%96%E8%BE%85%E5%8A%A9
 [MessageQueue]:https://github.com/morn-team/morn-boot-projects/wiki/Message-Queue-%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97
 
-##### Base Specification
+##### Base Specification 规范
 * [ApplicationMessage][Message]
 * [OperationLog][Operation]
 * [RestModel][REST]
-##### CRUD
+##### CRUD 搬砖
 * [ParamsValidation][ParamsValidation]
 * [PersistFunction][PersistFunction]
-##### Enhancement
+##### Enhancement 特性
 * [BeanEnhance][Bean]
 * [ExceptionInterpreter][Exception]
-##### Framework Support
+##### Framework Support 框架
 * [JpaAssist][JPA]
 * [MessageQueue][MessageQueue]
