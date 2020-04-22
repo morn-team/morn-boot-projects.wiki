@@ -2,6 +2,8 @@
 
 MornBoot提供多种函数式接口，处理不同业务场景下的持久化操作，实现业务代码之间低耦合。将数据验证、关联处理等常见操作与业务代码彻底分离。
 
+> Since：v1.2.0
+
 
 ## 数据验证
 
@@ -60,7 +62,7 @@ public class DepartmentDeleteValidator implements DeleteValidator<TestDepartment
 
 业务场景
 
-> 删除部门时，同时删除用户信息，并通知用户
+> 删除部门时，同步至其它系统，并通知负责人
 
 ### Trigger Processor
 
@@ -82,13 +84,24 @@ public class DepartmentService {
 ```java
 @Component
 @Source(TestDepartment.class)
-public static class DepartmentDeleteProcessor implements DeleteProcessor<TestDepartment> {
+public static class NotifyDepartmentDeleteProcessor implements DeleteProcessor<TestDepartment> {
 
   @Override
   public void handle(TestDepartment data) {
-    // get user by departmentId
-    // do delete user
-    // do notify user
+    // get manager by departmentId
+    // do notify manager
+  }
+}
+```
+
+```java
+@Component
+@Source(TestDepartment.class)
+public static class SendDepartmentDeleteProcessor implements DeleteProcessor<TestDepartment> {
+
+  @Override
+  public void handle(TestDepartment data) {
+    // do send department to other system
   }
 }
 ```
