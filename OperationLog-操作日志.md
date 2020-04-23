@@ -1,24 +1,22 @@
 [1]:https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA
+[2]:https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA#%E5%AE%9E%E4%BE%8B%E6%B3%A8%E8%A7%A3
 
 MornBoot提供通用的注解及处理器，完成对操作日志的监听和处理。
 
-### 必要配置
-SpringBootApplication
+> Since：v1.0.0
 
-```
-@EnableCaching // 开启缓存
-```
+### 必要配置
 
 application.properties
 
-```
+```properties
 #开启操作日志
 morn.operate.enabled=true
 ```
 
 ### 推荐配置
 
-```
+```properties
 #开启操作日志默认转换器
 morn.operate.default-converter.enabled=true
 #开启国际化
@@ -31,7 +29,7 @@ spring.messages.basename=morn/operation
 
 使用注解及线程变量描述操作日志
 
-```
+```java
 @Component // Spring容器扫描
 @OperateGroup("user") // 描述操作模块，此处为用户模块
 class TestUserController {
@@ -58,12 +56,12 @@ class TestUserController {
 > `success`：默认`true`，业务代码抛出异常时，值为：`false` \
 > `content`：默认从国际化资源文件中获取，`key`为`log.[group].[action]`
 
-**注意**：必须使用Tag注解，否则[Bean Enhance][1]不会扫描该Bean
+**注意**：必须使用[实例注解][2]，否则[Bean Enhance][1]不会扫描该Bean
 
-```
-@Component
+```java
 @Slf4j
-@Tag
+@Component
+@Objective
 public class TestOperationProcessor implements OperationProcessor {
 
   @Override
@@ -77,19 +75,19 @@ public class TestOperationProcessor implements OperationProcessor {
 
 例一：`addUser`的操作日志
 
-```
+```text
 Operation(success=true, module=user, operator=null, content=新增用户：timely, date=Wed Dec 05 22:48:56 CST 2018)
 ```
 
 例二：`updateUser`的操作日志
 
-```
+```text
 Operation(success=false, module=user, operator=null, content=修改用户：rain, date=Wed Dec 05 22:48:56 CST 2018)
 ```
 
 国际化资源文件：
 
-```
+```properties
 log.user.add=新增用户：{0}
 log.user.update=修改用户：{0}
 ```
@@ -100,17 +98,17 @@ log.user.update=修改用户：{0}
 
 application.properties
 
-```
+```properties
 #关闭操作日志默认转换器
 morn.operate.default-converter.enabled=false
 ```
 
 参考以下代码编写新的转换器
 
-**注意**：必须使用Tag注解，否则[Bean Enhance][1]不会扫描该Bean。
+**注意**：必须使用[实例注解][2]，否则[Bean Enhance][1]不会扫描该Bean
 
-```
-@Tag
+```java
+@Objective
 public class DefaultOperationConverter implements OperationConverter {
 
   /**
