@@ -101,7 +101,7 @@ public class UserMessageConsumer implements RocketMQListener<MessageExt> {
 
 基于注解编写消息处理类和方法。
 消息处理类的`@MessageTopic`注解对应消息的主题`Topic`，
-消息处理方法的`@Function`注解对应消息的类型`Type`。
+消息处理方法的`@MessageType`注解对应消息的类型`Type`。
 
 > 消息处理方法允许3种类型的参数，分别为消息体类型、`BroadcastMessage`、`BroadcastMessageHeaders`。
 参数顺序不限，消息体必选，且必须使用`@Payload`注解。
@@ -114,13 +114,13 @@ public class UserMessageConsumer implements RocketMQListener<MessageExt> {
 @MessageTopic("userData")
 public class UserMessageHandler {
 
-  @Function("add")
+  @MessageType("add")
   public void addUser(@Payload TestUser user, BroadcastMessageHeaders headers) {
     log.info("Message id {}", headers.getId());
     log.info("Add user: {}", user.getUsername());
   }
 
-  @Function("update")
+  @MessageType("update")
   public void updateUser(@Payload TestUser user, BroadcastMessageHeaders headers) {
     log.info("Message id {}", headers.getId());
     log.info("Update user: {}", user.getUsername());
