@@ -1,12 +1,6 @@
-MornBoot提供更多的注解对实例进行描述，使用`BeanCaches`实例缓存**批量检索**需要的实例。在`2.1.0+`版本中，实例增强还支持对方法的缓存、检索和调用。
+MornBoot提供更多的注解对实例进行描述，使用`BeanCaches`实例缓存**批量检索**需要的实例。在`1.2.0+`版本中，实例增强还支持对方法的缓存、检索和调用。
 
-### 必要配置
-
-SpringBootApplication
-
-```
-@EnableCaching // 开启缓存
-```
+> Since：v1.0.0
 
 ### Functions
 
