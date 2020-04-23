@@ -1,179 +1,85 @@
-[Message]:https://github.com/morn-team/morn-boot-projects/wiki/Application-Message-%E5%BA%94%E7%94%A8%E6%B6%88%E6%81%AF
-[Bean]:https://github.com/morn-team/morn-boot-projects/wiki/Bean-Enhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA
-[Exception]:https://github.com/morn-team/morn-boot-projects/wiki/Exception-Interpreter-%E5%BC%82%E5%B8%B8%E8%A7%A3%E9%87%8A
-[JPA]:https://github.com/morn-team/morn-boot-projects/wiki/JPA-Assist-%E6%8C%81%E4%B9%85%E5%8C%96%E8%BE%85%E5%8A%A9
-[MessageQueue]:https://github.com/morn-team/morn-boot-projects/wiki/Message-Queue-%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97
-[Operation]:https://github.com/morn-team/morn-boot-projects/wiki/Operation-Log-%E6%93%8D%E4%BD%9C%E6%97%A5%E5%BF%97
-[REST]:https://github.com/morn-team/morn-boot-projects/wiki/REST-Model---%E7%BB%9F%E4%B8%80REST%E6%A8%A1%E5%9E%8B
-[Validation]:https://github.com/morn-team/morn-boot-projects/wiki/Validation-%E6%95%B0%E6%8D%AE%E6%A0%A1%E9%AA%8C
-
 MornBoot初衷是提供简洁的、可拓展的通用业务实现，为`SpringBoot`项目提供一个良好的开端。MornBoot侧重于开发风格、标准、规范，提供可供参考的优秀实践。
 
-## Function
+[MornBoot]:https://github.com/morn-team/morn-boot-projects
 
-### [Application Message 应用消息][Message]
+[ApplicationMessage]:https://github.com/morn-team/morn-boot-projects/wiki/ApplicationMessage-%E5%BA%94%E7%94%A8%E6%B6%88%E6%81%AF
+[CacheGroup]:https://github.com/morn-team/morn-boot-projects/wiki/CacheGroup-%E5%88%86%E7%BB%84%E7%BC%93%E5%AD%98
+[OperationLog]:https://github.com/morn-team/morn-boot-projects/wiki/OperationLog-%E6%93%8D%E4%BD%9C%E6%97%A5%E5%BF%97
+[RestMessage]:https://github.com/morn-team/morn-boot-projects/wiki/RestMessage-REST%E6%B6%88%E6%81%AF
 
-MornBoot提供快速构建应用提示消息和应用异常的工具类。使用`ApplicationMessages`生成应用消息：
+[ParamsValidation]:https://github.com/morn-team/morn-boot-projects/wiki/ParamsValidation-%E6%95%B0%E6%8D%AE%E6%A0%A1%E9%AA%8C
+[PersistFunction]:https://github.com/morn-team/morn-boot-projects/wiki/PersistFunction-%E6%8C%81%E4%B9%85%E5%8C%96%E5%87%BD%E6%95%B0
 
-```
-ApplicationMessage message = ApplicationMessages.translateMessage("login.password-is-null");
-log.info(message.toString());
-// ApplicationMessage(code=login.password-is-null, message=登录密码不能为空, solution=请输入登录密码)
-```
+[BeanEnhance]:https://github.com/morn-team/morn-boot-projects/wiki/BeanEnhance-%E5%AE%9E%E4%BE%8B%E5%A2%9E%E5%BC%BA
+[ExceptionInterpreter]:https://github.com/morn-team/morn-boot-projects/wiki/ExceptionInterpreter-%E5%BC%82%E5%B8%B8%E8%A7%A3%E9%87%8A
 
-[更多示例][Message]
+[JpaAssist]:https://github.com/morn-team/morn-boot-projects/wiki/JpaAssist-JPA%E8%BE%85%E5%8A%A9
+[MessageQueue]:https://github.com/morn-team/morn-boot-projects/wiki/MessageQueue-%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97
 
-### [Bean Enhance 实例增强][Bean]
+[SpringBoot]:https://spring.io/projects/spring-boot
 
-MornBoot提供更多的注解对实例进行描述，使用`BeanCaches`实例缓存**批量检索**需要的实例。在`2.1.0+`版本中，实例增强还支持对方法的缓存、检索和调用。
+## Quick Start
 
-```
-// 获取名为`caramel`的宠物
-Pet caramel = BeanCaches.nameBean(Pet.class, "caramel");
+### Maven Dependency
 
-// 获取标签为`small`的宠物
-Pet small = (Pet) BeanCaches.tagBean(null, "small");
-
-// 获取所有目标为`Food`的宠物
-List<Pet> foods = BeanCaches.targetBeans(Pet.class, Food.class);
-
-caramel.eat(new Food("fish")); // log：caramel在吃fish...
-```
-
-[更多示例][Bean]
-
-### [Exception Interpreter 异常解释][Exception]
-
-MornBoot可以对常见异常进行自动处理，当代码执行异常时，会自动捕获异常并解释为友好的提示信息。
-
-MySQL唯一约束提示
+最新版本: `1.2.0`
 
 ```
-{
-    "code": "morn.error",
-    "level": "error",
-    "success": false,
-    "message": "数据重复，user.username已存在"
-}
+<!--自动化配置-->
+<dependency>
+  <groupId>site.morn.boot</groupId>
+  <artifactId>morn-boot-autoconfigure</artifactId>
+  <version>${morn.version}</version>
+</dependency>
+<!--核心库-->
+<dependency>
+  <groupId>site.morn.boot</groupId>
+  <artifactId>morn-boot-core</artifactId>
+  <version>${morn.version}</version>
+</dependency>
 ```
 
-[更多示例][Exception]
+### 必要配置
 
-### [JPA Assist 持久化辅助][JPA]
-
-MornBoot提供JPA相关辅助功能，以简化JPA标准查询的开发工作。
+SpringBootApplication
 
 ```
-// WHERE id = 1 AND username = 'timely-rain'
-// password为空，所以忽略
-Predicate[] equalAll = condition.equalAll();
-
-// WHERE id = 1
-// password为空，所以忽略
-Predicate[] equals = condition.equals("id", "password");
-
-// AND username LIKE '%timely%'
-Predicate keywords = condition.contain("username", "keywords");
+@EnableCaching // 开启缓存
 ```
 
-[更多示例][JPA]
+## Reference
 
-### [Message Queue 消息队列][MessageQueue]
+### Specification 规范
 
-MornBoot支持通用API操作多种消息队列中间件，同时提供了基于注解的本地消息分发策略。
+基于[SpringBoot][SpringBoot]提供常用业务组件的基础规范及组件，这些组件更类似优秀实践。
+它们介于实际业务和Framework之间，同时这也是[MornBoot][MornBoot]框架的定位。
+实际业务的不同业务框架往往会开发各式各样的业务组件，功能大同小异，质量参差不齐，结构缺乏包容性。
+[MornBoot][MornBoot]设计的初衷就是提供标准组件，替代这些业务组件，并提供足够高的扩展性以包容各种业务场景。
 
-```java
-@Slf4j
-@Component
-@MessageTopic("userData")
-public class UserMessageHandler {
+* [ApplicationMessage][ApplicationMessage]：应用消息
+* [CacheGroup][CacheGroup]：分组缓存
+* [OperationLog][OperationLog]：操作日志
+* [RestMessage][RestMessage]：REST消息
 
-  @Function("add")
-  public void addUser(@Payload TestUser user, BroadcastMessageHeaders headers) {
-    log.info("Message id {}", headers.getId());
-    log.info("Add user: {}", user.getUsername());
-  }
+### CRUD 搬砖
 
-  @Function("update")
-  public void updateUser(@Payload TestUser user, BroadcastMessageHeaders headers) {
-    log.info("Message id {}", headers.getId());
-    log.info("Update user: {}", user.getUsername());
-  }
-}
-```
+主要提供`MVC`、`ORM`业务中，较为常见和基础的组件、规范。
 
-[更多示例][MessageQueue]
+* [ParamsValidation][ParamsValidation]：参数校验
+* [PersistFunction][PersistFunction]：持久化函数
 
-### [Operation Log 操作日志][Operation]
+### Features 特性
 
-MornBoot提供通用的注解及处理器，完成对操作日志的监听和处理。
+主要提供[MornBoot][MornBoot]特有的特性、功能，[MornBoot][MornBoot]中的许多组件依赖这些特性进行开发，部分特性拥有极高的扩展性，并不仅限于供[MornBoot][MornBoot]使用。部分特性的设计初衷就是让使用者依据自身业务框架进行补充和扩展。
 
-```java
-// 操作分组
-@OperateGroup("user")
-public class UserController {
+* [BeanEnhance][BeanEnhance]：实例增强
+* [ExceptionInterpreter][ExceptionInterpreter]：异常解释
 
-  // 新增操作
-  @OperateAction("add")
-  Map<String, Object> addUser(Map<String, Object> user) {
-    OperateArguments.add(user.get("username"));
-    return user;
-  }
+### Framework 框架
 
-  // 更新操作
-  @OperateAction("update")
-  Map<String, Object> updateUser(Map<String, Object> user) {
-    OperateArguments.add(user.get("username"));
-    OperateArguments.add(user.get("password"));
-    throw new RuntimeException("异常测试");
-  }
-}
-```
+主要提供主流开源框架的封装、扩展，提供更具业务化的组件，提升开发效率。这些组件并不是单纯的对框架进行使用，也提供了一些实践思路，和包容性的结构，以及对框架使用过程的优化和完善。
 
-[更多示例][Operation]
+> 开源框架、中间件通常倾向于提高特性、功能、性能，而MornBoot则侧重提升框架使用体验和效率，并尽可能兼容足够多的框架能力。
 
-### [REST Model 统一REST模型][REST]
-
-构建消息
-
-```
-RestBuilders.successMessage();
-```
-
-输出结果
-
-```
-{
-    "code": "success",
-    "data": null,
-    "level": "info",
-    "message": "操作成功",
-    "success": true
-}
-```
-
-[更多示例][REST]
-
-### [Validation 数据校验][Validation]
-
-校验方法
-
-```
-@PostMapping("/login")
-public Object login(@Valid User user) {
-    return null; // 校验失败时，此处代码不会执行
-}
-```
-
-输出结果
-
-```
-{
-    "code": "morn.error",
-    "level": "error",
-    "success": false,
-    "message": "user.password个数必须在4和32之间,user.username不能为null"
-}
-```
-
-[更多示例][Validation]
+* [JpaAssist][JpaAssist]：JPA辅助
+* [MessageQueue][MessageQueue]：消息队列
