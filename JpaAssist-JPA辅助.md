@@ -1,5 +1,7 @@
 MornBoot提供JPA相关辅助功能，以简化JPA标准查询的开发工作。JPA标准查询封装度很高，有利于封装和重用，但代码冗长，可读性较低，而JPA Assist使JPA变得简洁、高效。
 
+> Since：v1.0.0
+
 > SpringDataJPA标准查询围绕关键接口`JpaSpecificationExecutor<T>`和`Specification<T>`进行，主要构建`Specification<T>`对象后，调用`JpaSpecificationExecutor<T>`相关查询接口完成。JPA Assist的主要职责就是**极简方式**构建`Specification<T>`对象。
 
 ### 必要配置
@@ -71,7 +73,7 @@ private TestUserRepository repository;
 private List<TestUser> equalAll(TestUser user) {
   // 构建查询条件
   SpecificationFunction specificationFunction = (reference, restrain, condition) -> {
-  
+
     // WHERE id = 1 AND username = 'timely-rain'
     // password为空，所以忽略
     Predicate[] equalAll = condition.equalAll();
@@ -107,7 +109,7 @@ private TestUserRepository repository;
 private List<TestUser> contains(TestUser user, CriteriaMap attach) {
   SpecificationFunction specificationFunction = (reference, restrain, condition) -> {
 
-    // WHERE id = 1 
+    // WHERE id = 1
     // password为空，所以忽略
     Predicate[] equals = condition.equals("id", "password");
 
