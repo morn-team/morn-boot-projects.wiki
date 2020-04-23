@@ -1,11 +1,6 @@
 MornBoot提供全局REST模型，用于系统内部/第三方系统进行交互。支持REST模型与第三方模型相互转换，从而屏蔽数据模型造成的交互障碍。
 
-### 必要配置
-SpringBootApplication
-
-```
-@EnableCaching // 开启缓存
-```
+> Since：v1.0.0
 
 ### 推荐配置
 
@@ -24,7 +19,7 @@ spring.messages.basename=morn/message
 
 构建一个`success`消息
 
-```
+```java
 @RestController
 @RequestMapping
 public class LoginController {
@@ -38,7 +33,7 @@ public class LoginController {
 
 Response Body
 
-```
+```json
 {
     "code": "success",
     "data": null,
@@ -50,7 +45,7 @@ Response Body
 
 在`morn/message.properties`中录入国际化信息
 
-```
+```properties
 rest.success.message=操作成功
 rest.failure.message=操作失败
 rest.test.message=测试消息
@@ -60,13 +55,13 @@ rest.test.message=测试消息
 
 构建一个`success`消息，并自定义消息内容
 
-```
+```java
 RestMessage restMessage = RestBuilders.successMessage("test");
 ```
 
 Response Body
 
-```
+```json
 {
     "code": "success",
     "data": null,
@@ -80,7 +75,7 @@ Response Body
 
 构建一个`success`消息，并自定义所有内容
 
-```
+```java
 Map<Object, Object> data = new HashMap<>();
 data.put("Foo", "Foo value");
 data.put("Bar", "Bar value");
@@ -90,7 +85,7 @@ RestMessage restMessage = RestBuilders.infoBuilder().code("test").level(Level.WA
 
 Response Body
 
-```
+```json
 {
     "code": "test",
     "data": {
@@ -107,14 +102,14 @@ Response Body
 
 构建一个`success`消息，并携带数据
 
-```
+```java
 Object data = new Object();
 RestMessage restMessage = RestBuilders.successMessage(data);
 ```
 
 Response Body
 
-```
+```json
 {
     "code": "success",
     "data": {},
@@ -126,7 +121,7 @@ Response Body
 
 #### Default Failure Message
 
-```
+```java
 RestMessage restMessage = RestBuilders.failureMessage();
 ```
 
@@ -134,7 +129,7 @@ RestMessage restMessage = RestBuilders.failureMessage();
 
 #### 模拟三方交互
 
-```
+```java
 /**
 * 百度REST消息
 */
@@ -143,21 +138,21 @@ RestMessage restMessage = RestBuilders.failureMessage();
 @ToString
 public class BaiduMessage {
 
-/**
- * 状态码
- */
-private String error;
-
-/**
- * 消息内容
- */
-private String msg;
+  /**
+   * 状态码
+   */
+  private String error;
+  
+  /**
+   * 消息内容
+   */
+  private String msg;
 }
 ```
 
 #### 百度消息转为Morn消息
 
-```
+```java
 BaiduMessage baiduMessage = new BaiduMessage();
 baiduMessage.setError("0");
 baiduMessage.setMsg("操作成功");
@@ -168,7 +163,7 @@ RestMessage restMessage = RestBuilder.from(baiduMessage);
 
 #### Morn消息转为百度消息
 
-```
+```java
 BaiduMessage baiduMessage = RestBuilders.successBuilder().to(BaiduMessage.class);
 
 // error=0, msg=操作成功
@@ -179,7 +174,7 @@ BaiduMessage baiduMessage = RestBuilders.successBuilder().to(BaiduMessage.class)
 消息转换工作在转换器中完成，这从根本上杜绝了与第三方系统交互时，极易产生的不健康代码。 \
 开发人员不需要关心第三方系统的数据模型，使用标准REST模型，完成业务开发即可。
 
-```
+```java
 /**
 * 百度REST消息
 */
@@ -188,15 +183,15 @@ BaiduMessage baiduMessage = RestBuilders.successBuilder().to(BaiduMessage.class)
 @ToString
 public class BaiduMessage {
 
-/**
- * 状态码
- */
-private String error;
-
-/**
- * 消息内容
- */
-private String msg;
+  /**
+   * 状态码
+   */
+  private String error;
+  
+  /**
+   * 消息内容
+   */
+  private String msg;
 }
 
 /**
