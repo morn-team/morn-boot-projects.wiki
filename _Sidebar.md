@@ -13,14 +13,14 @@
 [SpringBoot]:https://spring.io/projects/spring-boot
 
 ##### Specification 规范
-* [ApplicationMessage][ApplicationMessage]：应用消息
-* [Notify][Notify]：系统通知
-* [OperationLog][OperationLog]：操作日志
-* [RestMessage][RestMessage]：REST消息
+* [ApplicationMessage][ApplicationMessage]
+* [Notify][Notify]
+* [OperationLog][OperationLog]
+* [RestMessage][RestMessage]
 ##### CRUD 搬砖
-* [CacheGroup][CacheGroup]：分组缓存
-* [ParamsValidation][ParamsValidation]：参数校验
-* [PersistFunction][PersistFunction]：持久化函数
+* [CacheGroup][CacheGroup]
+* [ParamsValidation][ParamsValidation]
+* [PersistFunction][PersistFunction]
 ##### Features 特性
 * [BeanEnhance][BeanEnhance]
 * [ExceptionInterpreter][ExceptionInterpreter]
