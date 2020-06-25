@@ -3,6 +3,7 @@
 [CacheGroup]:https://github.com/morn-team/morn-boot-projects/wiki/CacheGroup-%E5%88%86%E7%BB%84%E7%BC%93%E5%AD%98
 [ExceptionInterpreter]:https://github.com/morn-team/morn-boot-projects/wiki/ExceptionInterpreter-%E5%BC%82%E5%B8%B8%E8%A7%A3%E9%87%8A
 [JpaAssist]:https://github.com/morn-team/morn-boot-projects/wiki/JpaAssist-JPA%E8%BE%85%E5%8A%A9
+[JSON]:https://github.com/morn-team/morn-boot-projects/wiki/JSON-%E5%BA%8F%E5%88%97%E5%8C%96
 [MessageQueue]:https://github.com/morn-team/morn-boot-projects/wiki/MessageQueue-%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97
 [MornBoot]:https://github.com/morn-team/morn-boot-projects
 [Notify]:https://github.com/morn-team/morn-boot-projects/wiki/Notify-%E7%B3%BB%E7%BB%9F%E9%80%9A%E7%9F%A5
@@ -19,6 +20,7 @@
 * [RestMessage][RestMessage]
 ##### CRUD 搬砖
 * [CacheGroup][CacheGroup]
+* [JSON][JSON]
 * [ParamsValidation][ParamsValidation]
 * [PersistFunction][PersistFunction]
 ##### Features 特性
