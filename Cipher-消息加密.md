@@ -18,7 +18,7 @@ MornBoot提供统一加密组件，主要目的是屏蔽不同算法之间的差
 application.properties
 
 ```
-#加密密码(随机16位字符串)
+#加密密码(16位字符串)
 morn.cipher.password=HZlhUvtwrscvQl2c
 ```
 
@@ -152,3 +152,50 @@ public class CiphersTest {
 ```log
 5f4dcc3b5aa765d61d8327deb882cf99
 ```
+
+### Other
+
+针对MornBoot尚未收录的算法，或业务项目中的特殊算法，MornBoot也支持自由扩充算法池。
+
+#### 扩充加密算法
+
+使用`@AlgorithmName`标注算法名称，实现`AlgorithmEncryption`接口，即可编写自定义算法。同理，实现`AlgorithmDecryption`接口，即可编写自定义解密算法。
+
+> 通常还需要继承`SimpleAlgorithmHolder`，可以访问`Algorithm`对象。
+
+```java
+@AlgorithmName(SPRING_B_CRYPT)
+public class SecurityBCryptEncryption extends SimpleAlgorithmHolder implements AlgorithmEncryption {
+
+  @Override
+  public String encrypt(CharSequence text) {
+    return PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(text);
+  }
+}
+```
+
+> 注意通过`@Bean`/`@Component`等任意方式注入Spring容器中，使用`Ciphers`调用加密算法。
+
+#### 扩充匹配算法
+
+实现方式和加密类似。一般来说，不可逆加密需要将明文加密后与密文匹配；可逆加密则需要将密文解密后与明文匹配，很多可逆加密会参入随机数进行运算。
+
+```java
+@Slf4j
+@AlgorithmName(SPRING_B_CRYPT)
+public class SecurityBCryptMatcher extends SimpleAlgorithmHolder implements AlgorithmMatcher {
+
+  @Override
+  public boolean matches(CharSequence rawText, CharSequence encodedText) {
+    try {
+      return PasswordEncoderFactories.createDelegatingPasswordEncoder()
+          .matches(rawText, encodedText.toString());
+    } catch (Exception e) {
+      log.warn(e.getMessage(), e);
+      return false;
+    }
+  }
+}
+```
+
+> 相对复杂的示例可以参考AES加密：`AESAlgorithms`
